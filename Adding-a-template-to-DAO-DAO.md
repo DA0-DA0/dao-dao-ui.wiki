@@ -250,19 +250,35 @@ to `packages/templates/components/index.tsx`.
 
 Template components take a couple of arguments:
 
-1. A `getLabel` function. This function takes the name of a field in
+1. A `coreAddress` string. This is the address of the instantiated
+   `cw-core` smart contract.
+2. A `proposalId` number, potentially undefined. This will be the ID
+   of the proposal when viewing an existing proposal, and undefined
+   when creating a new one.
+3. A `getLabel` function. This function takes the name of a field in
    your template data (for example, "name") and returns a label for
    that form field that react-hook-form can understand.
-2. An `errors` object. This is just the [errors
-   object](https://react-hook-form.com/api/useform/formstate) that
-   react-hook-form uses. For example, to find if there are any errors
-   for the name field we'd check the value of `errors.name`.
-3. An `onRemove` function. This is a function provided by the caller
+4. An `onRemove` function. This is a function provided by the caller
    that ought to be called when this template is removed from the
    template list by the proposal creator. Typically, this will be
    associated with some sort of `x` button on your template.
-4. A `readOnly` boolean. If this is true then your component should
-   not allow the user to provide input.
+5. An `errors` object. This is just the [errors
+   object](https://react-hook-form.com/api/useform/formstate) that
+   react-hook-form uses. For example, to find if there are any errors
+   for the name field we'd check the value of `errors?.name`.
+6. A `readOnly` boolean. If this is true then your component should
+   not allow the user to provide input. This is likely used when
+   displaying existing proposals.
+7. An `allTemplatesWithData` object array. This contains a list of
+   all template keys and datasets in the proposal. One example of its
+   use is when there are multiple instantiate templates, we can use
+   the position (index) of each instantiate template in relation to
+   the other instantiate templates to match template to instantiated
+   contract address from the transaction log. Without access to the
+   other template data and types, we would not be able to understand
+   the effects of each template within the larger proposal context.
+8. An `index` number. The index of this template in the list of all
+   templates.
 
 All templates are wrapped by react-hook-form's lovely
 [`FormContext`](https://react-hook-form.com/api/useformcontext)
