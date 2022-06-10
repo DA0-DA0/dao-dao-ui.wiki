@@ -59,13 +59,13 @@ A template in DAO DAO consists of four parts.
    with the same shape as the object returned by `useDefaults` and
    converts it to a JSON object that the underlying blockchain can
    parse and execute.
-3. A `useDecodeCosmosMsg` function. This takes an object that the
+3. A `useDecodedCosmosMsg` function. This takes an object that the
    chain can execute and tries to convert it into an object in the
    same shape as `useDefaults` returns. If it can not it informs the
    caller that it could not find a match. This is used when rendering
    a proposal that has been created so that the associated messages
    can be rendered in the nice visual way.
-4. A pretty form component that handles the buisness of collecting
+4. A pretty form component that handles the business of collecting
    user input.
 
 Once all of these parts are completed they are merged into a
@@ -77,7 +77,7 @@ example.
 
 ## An example
 
-Here we'll be writing a template that handles the buisness of updating
+Here we'll be writing a template that handles the business of updating
 the name, description, and image for a DAO. We'll call the template
 "Update Info".
 
@@ -112,7 +112,7 @@ a template" to create it.
 For this particular template we'd like the default values to be the
 values already being used by the DAO. That way proposal creators don't
 need to bother with copying over all the stuff they aren't interested
-in chainging.
+in changing.
 
 Because our data has the same shape as the data on chain, our
 `useDefaults` function will just query for the state on-chain and
@@ -173,11 +173,11 @@ for this tutorial, but Callum's excellent [CosmWasm Zero To
 Hero](https://github.com/Callum-A/cosmwasm-zero-to-hero) guide would
 be a great place to look if you'd like to learn more.
 
-### `useDecodeCosmosMsg`
+### `useDecodedCosmosMsg`
 
 This function is far and away the least interesting of all our
 functions. Every one of these will have a similar shape and involve a
-relative laborous process wherein the code checks that all the fields
+relative laborious process wherein the code checks that all the fields
 if put together in `useTransformToCosmos` are present in the message
 it's looking at. If they are all around, it informs the caller that it
 has found a match and sends back the data that is used in the form. If
@@ -190,7 +190,7 @@ has matched is then rendered. If not templates match then the raw JSON
 is displayed. For our example it looks like this:
 
 ```tsx
-const useDecodeCosmosMsg: UseDecodeCosmosMsg<UpdateInfoData> = (
+const useDecodedCosmosMsg: UseDecodedCosmosMsg<UpdateInfoData> = (
   msg: Record<string, any>
 ) =>
   useMemo(
@@ -317,7 +317,7 @@ this may raise:
 **Q: How are default values filled in here?**
 
 A: react-hook-form handles this. The caller will take the default
-values returned earler and tell it to fill in fields. So long as you
+values returned earlier and tell it to fill in fields. So long as you
 correctly use the `getLabel` function with your field names they will
 all magically be filled in.
 
