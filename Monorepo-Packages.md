@@ -113,11 +113,8 @@ Long term: Ideally we want exportable component that developers can add to their
 
     Exported helper methods for set/get state. We want the state library dependency to live here (currently recoil). If we switch go jotai we may want to import `da0-da0/api/react` here.
 
-
-<a id="org82c705a"></a>
-
 ### `i18n`
 
 `i18n` handles internationalization for the DAO DAO UI. That includes natural-language translations as well as numbers, dates, and times.
 
-The reference translation is in `locales/en/translation.ts`. A translation guide can be found in the package's README.
+A translation guide can be found in the package's README.
