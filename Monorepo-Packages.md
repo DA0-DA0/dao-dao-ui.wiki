@@ -116,6 +116,8 @@ Long term: Ideally we want exportable component that developers can add to their
 
 <a id="org82c705a"></a>
 
-### [#C] `i18n`
+### `i18n`
 
-All copy will live here. We can either get copy from a remove server at build time or store the translated copy here.
+`i18n` handles internationalization for the DAO DAO UI. That includes natural-language translations as well as numbers, dates, and times.
+
+The reference translation is in `locales/en/translation.ts`. A translation guide can be found in the package's README.
