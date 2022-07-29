@@ -237,7 +237,7 @@ logic file with all the hooks in it) like below:
 export * from './UpdateInfo'
 ```
 
-Action components take a handful of arguments:
+Action components take a handful of props:
 
 1.  A `coreAddress` string. This is the address of the instantiated `cw-core`
     smart contract.
@@ -253,38 +253,41 @@ Action components take a handful of arguments:
     interfaces and components to see how this functions. In essence, all you
     really need to do is use the provided common inputs from `@dao-dao/ui` and
     ensure to prefix the `fieldName` props with the `fieldNamePrefix`.
-4.  An `onRemove` function. This is a function provided by the caller that
-    should be called when this action is removed from the action list by the
-    proposal creator. Typically, this will be associated with some sort of `x`
-    button on your action. The `ActionCard` handles this for you as long as you
-    pass the `onRemove` through.
-5.  An `errors` object. This is just the nested object within the [errors
-    object](https://react-hook-form.com/api/useform/formstate) that
-    `react-hook-form` uses that corresponds to the action's form data. This
-    functions similarly to `fieldNamePrefix` from above, except the prefixing is
-    already done for you. For example, to find if there are any errors for the
-    `name` field, we can just check the value of `errors?.name`.
-6.  A `readOnly` boolean. If this is true, then your component should not allow
-    the user to provide input. This is likely used when displaying existing
-    proposals.
-7.  An `allActionsWithData` object array. This contains a list of all action
+4.  An `allActionsWithData` object array. This contains a list of all action
     keys and data objects in the proposal. One example of its use is when there
     are multiple instantiate actions, we can use the position (index) of each
     instantiate action in relation to the other instantiate actions to match the
     action to the instantiated contract address from the transaction log.
     Without access to the other action data and types, we would not be able to
     understand the effects of each action within the larger proposal context.
-8.  A `data` object. This simply provides direct access to the data object for
+5.  An `index` number. The index of this action in the list of all actions.
+6.  A `data` object. This simply provides direct access to the data object for
     this action. This is essentially a shortcut for using `react-hook-form`'s
     `watch` and `getValue` functions to access field values.
-9.  An `index` number. The index of this action in the list of all actions.
-10. A `Loader` component. This should be used when displaying a loader instead
+7.  A `Loader` component. This should be used when displaying a loader instead
     of using the `Loader` from the `@dao-dao/ui` package. Actions may
     appear in other contexts, such as SDAs, where different logos and loaders
     are used, and the general `Loader` component is the DAO DAO logo.
-11. A `Logo` component. This should be used when displaying a logo instead
+8.  A `Logo` component. This should be used when displaying a logo instead
     of using the `Logo` from the `@dao-dao/ui` package, for the same reason as
     the `Loader` above.
+9.  A `isCreating` boolean. If this is true, the action is being displayed in the
+    context of creating a new proposal and should be editable. If false, the
+    action is being displayed as part of an existing proposal, and should be
+    read only.
+
+When `isCreating = true`, there are a couple more props present:
+1.  An `onRemove` function. This is a function provided by the caller that
+    should be called when this action is removed from the action list by the
+    proposal creator. Typically, this will be associated with some sort of `x`
+    button on your action. The `ActionCard` handles this for you as long as you
+    pass the `onRemove` through.
+2.  An `errors` object. This is just the nested object within the [errors
+    object](https://react-hook-form.com/api/useform/formstate) that
+    `react-hook-form` uses that corresponds to the action's form data. This
+    functions similarly to `fieldNamePrefix` from above, except the prefixing is
+    already done for you. For example, to find if there are any errors for the
+    `name` field, we can just check the value of `errors?.name`.
 
 All actions are wrapped by `react-hook-form`'s lovely
 [`FormContext`](https://react-hook-form.com/api/useformcontext) component, as as
@@ -305,9 +308,6 @@ export const UpdateInfoComponent: ActionComponent = ({
   fieldNamePrefix,
   errors,
   onRemove,
-  readOnly,
-}) => {
-  const { t } = useTranslation()
   const { register } = useFormContext()
 
   return (
@@ -317,9 +317,6 @@ export const UpdateInfoComponent: ActionComponent = ({
       title={t('title.updateInfo')}
     >
       <TextInput
-        disabled={readOnly}
-        error={errors?.name}
-        fieldName={fieldNamePrefix + 'name'}
         placeholder={t('info.daoNamePlaceholder')}
         register={register}
         validation={[validateRequired]}
@@ -337,9 +334,6 @@ export const UpdateInfoIcon = () => {
 
 Here we have a single `TextInput` component. It is associated with the name
 field because it has the field name `fieldNamePrefix + 'name'`, and if
-`readOnly` is true, it will be disabled. If you were to use this with all of the
-parts we've discussed above, you would actually have an entirely functional DAO
-DAO action. Here's a quick FAQ of questions this may raise:
 
 **Q: How are default values filled in here?**
 
