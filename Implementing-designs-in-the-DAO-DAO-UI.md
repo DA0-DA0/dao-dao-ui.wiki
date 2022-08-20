@@ -17,6 +17,10 @@ All of our colors are stored in css variables in the [`packages/ui/styles/index.
 
 In our designs fonts also have names. For example a font may be named `Text Primary`. These fonts correspond to font classes we have written in `packages/ui/styles/index.css`, in this case `primary-text`. We use the `primary-text` class instead of `text-primary` to avoid conflicting with tailwind class names.
 
+## Sizes
+
+Generally speaking, the vast majority of sizes and spacings used in the DAO DAO UI are multiples of four pixels. This works well with tailwind's system where something like `w-4` corresponds to `width: 16px`. Where there are exceptions to this, feel empowered to just hardcode a pixel value. You can do this in tailwind in the format `w-[<CSS VALUE>]`. For example, to set a width to 240 pixels, you'd do `w-[240px]`.
+
 ## Development
 
 We have storybook set up in `packages/ui` for developing components. To start storybook, move to the ui package directory and run `yarn storybook`.
