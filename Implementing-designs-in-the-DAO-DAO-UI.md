@@ -19,7 +19,7 @@ In our designs fonts also have names. For example a font may be named `Text Prim
 
 ## Sizes
 
-Generally speaking, the vast majority of sizes and spacings used in the DAO DAO UI are multiples of four pixels. This works well with tailwind's system where something like `w-4` corresponds to `width: 16px`. Where there are exceptions to this, feel empowered to just hardcode a pixel value. You can do this in tailwind in the format `w-[<CSS VALUE>]`. For example, to set a width to 240 pixels, you'd do `w-[240px]`.
+Generally speaking, the vast majority of sizes and spacings used in the DAO DAO UI are multiples of four pixels. This is actually quite intentional and modern-edameme has a great writeup about why [here](https://bootcamp.uxdesign.cc/the-padded-grid-a-designers-hack-to-achieve-baseline-fit-fc40d022bc84). It works well with tailwind's system where something like `w-4` corresponds to `width: 16px`. Where there are exceptions to this, feel empowered to just hardcode a pixel value. You can do this in tailwind in the format `w-[<CSS VALUE>]`. For example, to set a width to 240 pixels, you'd do `w-[240px]`.
 
 ## Development
 
