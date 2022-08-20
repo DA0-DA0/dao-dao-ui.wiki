@@ -22,3 +22,15 @@ In our designs fonts also have names. For example a font may be named `Text Prim
 We have storybook set up in `packages/ui` for developing components. To start storybook, move to the ui package directory and run `yarn storybook`.
 
 To add a new component, create a new file in `components` with a component inside. Write your component so it returns something non-null, for example `<div></div>` (this is needed so that the generator script can see that the component returns a `ReactNode` and, thus, is a component), then run `yarn storybook:generate` to have a new story file generated in `packages/ui/stories`. The generator may leave some `TODO` comments for you if some of the defaults need to be specified to be valid.
+
+## An example
+
+Say we want to make the "Not a Member" text in this component:
+
+![image](https://user-images.githubusercontent.com/30676292/185723017-544fce15-8ef8-4442-af2a-e19918ef33b8.png)
+
+Clicking on the text yields the following information in the typography section:
+
+<img width="230" alt="image" src="https://user-images.githubusercontent.com/30676292/185723056-c541cd35-bb25-4e97-b314-e89db267e7c5.png">
+
+From the `Ag` field, we see this is link text, so to get the text sizing correct we apply the `link-text` class. From the colors field we see that this is `Text/Interactive/Disabled` so we'll set the text color in tailwind with `text-text-interactive-disabled`. This makes the complete class name for the text `link-text text-text-interactive-disabled`.
