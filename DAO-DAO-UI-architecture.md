@@ -11,10 +11,6 @@ The `/apps` projects stitches together all of the *other* packages in our repo. 
 
 This package provides stateless presentation components, which we design using Storybook.
 
-## `/packages/icons`
-
-This package provides icons used in DAO DAO apps.
-
 ## `/packages/utils`
 
 This package provides reusable functions. 
@@ -43,7 +39,7 @@ This package allows the DAO DAO UI to support various voting modules through its
 
 ## `/packages/common`
 
-Coming soon...
+This package provides state and ui components that interact with one another and are shared between multiple apps in /app.
 
 ## `/packages/tsconfig`
 
