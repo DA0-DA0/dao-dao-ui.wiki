@@ -14,7 +14,7 @@ What kind of contribution are you interested in making?
 
 Head over to [packages/i18n](https://github.com/DA0-DA0/dao-dao-ui/tree/v2-redesign/packages/i18n) and follow the instructions in that README to contribute a translation.
 
-# I want to add a new Action to DAO DAO's UI.
+## I want to add a new Action to DAO DAO's UI.
 
 DAO DAO proposals can have Actions, code that can be run "as the DAO" after a proposal passes (e.g., spending money or running a smart contract). Adding an Action to the UI allows DAO members to configure Actions' code and parameters using a the GUI.
 
