@@ -1,4 +1,4 @@
-Great - we're happy to have you!
+So, you want to contribute to the DAO DAO frontend? Great - we're happy to have you!
 
 What kind of contribution are you interested in making?
 
