@@ -39,7 +39,8 @@ This package allows the DAO DAO UI to support various voting modules through its
 
 ## `/packages/common`
 
-This package provides state and ui components that interact with one another and are shared between multiple apps in /app.
+This package provides stateful `ui` package components with state derived from the `state` package, shared between multiple apps in `/apps`.
+
 
 ## `/packages/tsconfig`
 
