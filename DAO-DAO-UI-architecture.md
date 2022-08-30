@@ -1,8 +1,6 @@
 # Monorepo Packages
 
 
-<a id="orge06ed0b"></a>
-
 ## Web Apps (`/apps`)
 
 
