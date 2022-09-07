@@ -11,7 +11,7 @@ We opt not to use [theme customization](https://tailwindcss.com/docs/theme#custo
 
 ### Adding new colors
 
-All of our colors are stored in css variables in the [`packages/ui/styles/index.css`](https://github.com/DA0-DA0/dao-dao-ui/blob/development/packages/ui/styles/index.css) file. They are then imported into tailwind in `packages/ui/tailwind.config.js`. If you find yourself in need of a color that does not exist please consider using this system if it isn't a one-off color.
+All of our colors are stored in css variables in the [`packages/ui/styles/index.css`](https://github.com/DA0-DA0/dao-dao-ui/blob/development/packages/ui/styles/index.css) file. We follow the approach of ["design tokens"](https://uxdesign.cc/a-beginners-guide-to-design-tokens-191e90fac9c8) where colors are described as their function. This makes swapping out to dark mode and changing colors reasonably nice. They are then imported into tailwind in `packages/ui/tailwind.config.js`. If you find yourself in need of a color that does not exist please consider using this system if it isn't a one-off color.
 
 ## Fonts
 
