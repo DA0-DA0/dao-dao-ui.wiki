@@ -38,6 +38,6 @@ Coming soon...
 
 ## I want to understand how the UI works! How do the pieces all fit together?
 
-Fantastic! Read more about [[the frontend's architecture|https://github.com/DA0-DA0/dao-dao-ui/wiki/DAO-DAO-UI-architecture]].
+Fantastic! Read more about [[the frontend's architecture|https://github.com/DA0-DA0/dao-dao-ui/wiki/DAO-DAO-UI-architecture]] and [[the design decisions|https://github.com/DA0-DA0/dao-dao-ui/wiki/DAO-DAO-UI-design-decisions]] we made.
 
 Got an idea on how to improve our architecture or operations? Tag a core member on Discord. We love making things better.
