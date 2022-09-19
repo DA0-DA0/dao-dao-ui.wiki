@@ -1,0 +1,3 @@
+We made a variety of philosophical decisions when architecting our UI. Like all principles, they're up for debate. Procedurally, we ask that contributors discuss them in the appropriate Discord channel, but adhere to them during PRs. 
+
+- **We pass the exact data that we are going to display via the props**. We do not convert microdenom->denom in components. All of that gets handled only when they are rendered via inline JSX.
