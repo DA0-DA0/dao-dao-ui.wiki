@@ -46,4 +46,4 @@ We strongly encourage reading through the other proposal module adapters to buil
 
 Fantastic! Read more about [[the frontend's architecture|https://github.com/DA0-DA0/dao-dao-ui/wiki/DAO-DAO-UI-architecture]] and [[the design decisions|https://github.com/DA0-DA0/dao-dao-ui/wiki/DAO-DAO-UI-design-decisions]] we made.
 
-Got an idea on how to improve our architecture or operations? Tag a core member on Discord. We love making things better.
+Got an idea on how to improve our architecture or operations? Tag a core member on our [Discord](https://discord.gg/5uBMNMy4UR). We love making things better.
