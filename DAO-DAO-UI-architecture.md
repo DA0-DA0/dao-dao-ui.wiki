@@ -2,50 +2,23 @@ The DAO DAO UI is a monorepo, meaning that the UI is composed of independent pro
 
 ## `/apps`
 
-The `/apps` projects stitches together all of the *other* packages in our repo. To produce a coherent user experience.
+The projects in `/apps` stitch together all of the *other* packages in our repo to produce a coherent user experience.
 
-- `apps/dapp`. This is the main multi-DAO web app hosted at `https://daodao.zone`.
-- `single-dao-dapp`. This is a dapp for DAOs who want to self-host their page (e.g., `rawdao.zone`). 
+| App                             | Summary                                                          |
+| ------------------------------- | ---------------------------------------------------------------- |
+| [`dapp`](https://github.com/DA0-DA0/dao-dao-ui/tree/development/apps/dapp) | DAO DAO UI hosted at [https://daodao.zone](https://daodao.zone). |
 
-## `/packages/ui`
+## `/packages`
 
-This package provides stateless presentation components, which we design using Storybook.
+| Package                                                                                            | Summary                                                                                               |
+| -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| [`config`](https://github.com/DA0-DA0/dao-dao-ui/tree/development/packages/config)       | Configurations for various dev tools.                                                                 |
+| [`i18n`](https://github.com/DA0-DA0/dao-dao-ui/tree/development/packages/i18n)           | Translation system.                                                                                   |
+| [`state`](https://github.com/DA0-DA0/dao-dao-ui/tree/development/packages/state)         | State retrieval and management for the DAO DAO UI.                                                    |
+| [`stateful`](https://github.com/DA0-DA0/dao-dao-ui/tree/development/packages/stateful)   | Stateful components, hooks, and systems that access and manipulate live data.                         |
+| [`stateless`](https://github.com/DA0-DA0/dao-dao-ui/tree/development/packages/stateless) | React components, React hooks, and other stateless rendering utilities which do not access live data. |
+| [`storybook`](https://github.com/DA0-DA0/dao-dao-ui/tree/development/packages/storybook) | [Storybook](https://storybook.js.org/) server configuration.                                          |
+| [`types`](https://github.com/DA0-DA0/dao-dao-ui/tree/development/packages/types)         | Types used across packages.                                                                           |
+| [`utils`](https://github.com/DA0-DA0/dao-dao-ui/tree/development/packages/utils)         | Utility functions used across packages.                                                               |
 
-## `/packages/utils`
-
-This package provides reusable functions. 
-
-## `/packages/state`
-
-This packages manages the DAO DAO app's state. 
-
-## `/packages/i18n`
-
-`i18n` handles internationalization for the DAO DAO UI. That includes natural-language translations as well as numbers, dates, and times.
-
-A translation guide can be found in the package's README.
-
-## `/packages/actions`
-
-This package describes the Actions that are available to select at proposal creation time in the DAO DAO UI.
-
-## `/packages/proposal-module-adapter`
-
-This package allows the DAO DAO UI to support various proposal modules through its visual interface.
-
-## `/packages/voting-module-adapter`
-
-This package allows the DAO DAO UI to support various voting modules through its visual interface.
-
-## `/packages/common`
-
-This package provides stateful `ui` package components with state derived from the `state` package, shared between multiple apps in `/apps`.
-
-
-## `/packages/tsconfig`
-
-This package provides reusable `tsconfig` files for all of our packages, and has no dependencies. (This package was provided by turborepo example and modified to our existing config.)
-
-## `/packages/config`
-
-This package provides linting & formatting configuration for our packages, and has no dependencies. We can also add jest unit test config here for reuse across our packages. (This package was provided by turborepo example and modified to our existing config.)
+Each package contains a README providing any relevant context and potentially a guide for using it. If you are looking to build on top of one of our adaptable systems, you will likely find what you are looking for in [`packages/stateful`](https://github.com/DA0-DA0/dao-dao-ui/tree/development/packages/stateful). If you are unsure where to find something, feel free to ask in the `#frontend` channel of our [Discord](https://discord.gg/5uBMNMy4UR).
