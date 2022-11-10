@@ -436,6 +436,11 @@ and input placeholder are retrieved from the [internationalization
 system](https://github.com/DA0-DA0/dao-dao-ui/tree/development/packages/i18n) we
 use to support different languages in the UI.
 
+We also added a new emoji component (`InfoEmoji`) to
+[`packages/stateless/components/emoji.tsx`](https://github.com/DA0-DA0/dao-dao-ui/blob/development/packages/stateless/components/emoji.tsx)
+to use as the icon for the component. The icon can be any component, but let's
+use emojis to be consistent.
+
 **Q: How are default values filled in here?**
 
 A: `react-hook-form` handles this. The caller will take the default values
@@ -455,7 +460,7 @@ messages](https://docs.cosmwasm.com/docs/1.0/smart-contracts/message/message/).
 The last thing we need to do before putting it all together is to add some
 metadata about our action. This consists of a couple things:
 
-1. We need to add two new translation keys to the [`en/translation.json` locale
+1. Add two new translation keys to the [`en/translation.json` locale
    file](https://github.com/DA0-DA0/dao-dao-ui/blob/development/packages/i18n/locales/en/translation.json).
    To do this, we add an `"updateInfo"` key to the top-level `"title"` object and an
    `"updateInfoActionDescription"` key to the top-level `"info"` object:
@@ -474,7 +479,9 @@ metadata about our action. This consists of a couple things:
    These keys will be surrounded by other keys in the file, but I've omitted
    them for brevity.
 
-2. We need to add a new variant to the `CoreActionKey` enum in
+2. Pick an icon to represent the action. We'll use the `InfoEmoji` component we
+   created earlier for the stateless component.
+3. Add a new variant to the `CoreActionKey` enum in
    [`packages/stateful/actions/types.ts`](https://github.com/DA0-DA0/dao-dao-ui/blob/development/packages/types/actions.ts)
    to identify this action among the rest. We add it to `CoreActionKey` and not
    `AdapterActionKey` since we're creating a core action and not an adapter
