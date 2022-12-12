@@ -199,6 +199,8 @@ When `isCreating` is `true`, there are a couple more props present:
     corresponds to the action's form field errors. For example, to find if there
     are any errors for the `name` field, we can just check the value of
     `errors?.name`.
+3.  An `addAction` function which lets the action add another action to the
+    current proposal.
 
 All actions are wrapped by `react-hook-form`'s lovely
 [`FormProvider`](https://react-hook-form.com/api/formprovider) component, and as
