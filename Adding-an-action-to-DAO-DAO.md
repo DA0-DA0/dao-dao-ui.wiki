@@ -443,6 +443,10 @@ We also added a new emoji component (`InfoEmoji`) to
 to use as the icon for the component. The icon can be any component, but let's
 use emojis to be consistent.
 
+**Q: How do I access contextual information, such as `address` and `chainId`?**
+
+A: You can access the `ActionOptions` via the `useActionOptions` hook defined in [`packages/stateful/actions/react/context.ts`](https://github.com/DA0-DA0/dao-dao-ui/blob/development/packages/stateful/actions/react/context.ts). This provides you with the current action context, such as if we're in a DAO proposal or a wallet, the address of the DAO or wallet, the `chainId` we're currently using, the `bech32Prefix` of the `chainId`, and the `coreVersion` of the DAO if in a DAO context. Check out the full type in [`packages/types/actions.ts`](https://github.com/DA0-DA0/dao-dao-ui/blob/development/packages/types/actions.ts).
+
 **Q: How are default values filled in here?**
 
 A: `react-hook-form` handles this. The caller will take the default values
