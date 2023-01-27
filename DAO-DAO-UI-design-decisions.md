@@ -1,5 +1,0 @@
-We made a variety of philosophical decisions when architecting our UI. Like all principles, they're up for debate. Procedurally, we ask that contributors discuss them in the appropriate Discord channel, but adhere to them during PRs. 
-
-- **We pass the exact numbers we are going to display to stateless components**. We do not convert microdenom->denom (e.g. `ujuno` to `JUNO`) in [stateless components](https://github.com/DA0-DA0/dao-dao-ui/tree/development/packages/stateless/components)—i.e. components are merely responsible for formatting and rendering, not converting. All of that gets handled in selectors, hooks, or other state-retrieval mechanisms before being passed to a component. Components should never format tokens on their own, instead using the [`TokenAmountDisplay` component](https://github.com/DA0-DA0/dao-dao-ui/tree/development/packages/stateless/components/token/TokenAmountDisplay.tsx).
-
-See a common pattern missing from this list? Make a suggestion in the `#frontend` channel in our [Discord](https://discord.gg/5uBMNMy4UR). This list is most likely incomplete.
