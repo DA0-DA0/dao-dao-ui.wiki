@@ -1,5 +1,7 @@
 So, you want to contribute to the DAO DAO frontend? Great - we're happy to have you!
 
+Curious about the various services DAO DAO uses to support its frontend? Check the [infrastructure page](../DAO-DAO-Infrastructure)!
+
 What kind of contribution are you interested in making?
 
 ## I want to report a bug in the UI.
