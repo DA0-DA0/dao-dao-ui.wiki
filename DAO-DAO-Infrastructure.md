@@ -130,3 +130,7 @@ Checkmark identity verification is managed by a [Cloudflare Worker]
 This handles authenticating private keys and managing the verification process
 with the identity verification provider. It verifies payments and controls the
 wallet that can assign checkmarks.
+
+## WebSockets
+
+A [Cloudflare Worker](https://developers.cloudflare.com/workers) running [websockets-cf-worker](https://github.com/DA0-DA0/websockets-cf-worker) is responsible for receiving webhooks from the indexer and forwarding them to the UI to notify when events occur. This is used to refresh data on proposal state changes and votes.
