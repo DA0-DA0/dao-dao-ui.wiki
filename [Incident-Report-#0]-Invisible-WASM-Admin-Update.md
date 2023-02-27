@@ -6,6 +6,8 @@ We have no reason to believe this vulnerability was successfully exploited.
 
 ## Timeline
 
+*All times in PST*
+
 - **1:36 PM**: pupmos notifies the DAO DAO team about the UI vulnerability, sending [this proposal](https://daodao.zone/dao/juno1r4ucqfv8etmlhr5vh94av5nn3nq723sdjaqexnux6vj2vxq9t37qechtj5/proposals/A2) as proof
 - **1:48 PM**: noah sees and acknowledges the issue
 - **1:58 PM**: noah opens PR [#1133](https://github.com/DA0-DA0/dao-dao-ui/pull/1133) to fix the issue, which is merged into the `development` branch soon after
