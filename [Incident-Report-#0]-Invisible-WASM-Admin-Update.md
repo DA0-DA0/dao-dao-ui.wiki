@@ -18,6 +18,8 @@ We pass all messages in a proposal through a message decoder that detects if a m
 
 The cause was bad message decoding logic. All `wasm` messages EXCEPT `update_admin` and `clear_admin` contain a `msg` to be decoded. The decoder created a `decodedMessageArray` that got populated with all messages except `wasm` messages without a `msg` inside. The author forgot to add the original message to the `decodedMessageArray` in the case that there was no `msg` to be decoded (i.e. for all `update_admin` and `clear_admin` messages). At the end of the function, the `decodedMessageArray` was returned if it contained any messages, and the original `msgs` (non-decoded input array) was returned otherwise. This worked as intended when all messages were not `update_admin` nor `clear_admin`, or when all messages were only one of those two. But when one of those admin `wasm` messages was combined with any other non-`wasm` message OR non-admin `wasm` message, they were excluded from the final decoded message array. Thus, the admin `wasm` actions could be snuck through when paired with other messages.
 
+## Impact investigation
+
 Before the fix was deployed, 102 proposals existed with one of the two admin messages. Of those, 92 were vulnerable because they contained other messages as well. However, 87 of those were proposals in legacy DAOs, and the legacy UI properly displayed these messages, so those were not affected. Also, 86 of those contained `v1`, `migrate`, `migration`, `upgrade`, or `update`, indicating that they were likely legacy => v1 DAO migrations.
 
 The remaining 5 vulnerable proposals were:
