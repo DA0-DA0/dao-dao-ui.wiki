@@ -25,8 +25,8 @@ Before the fix was deployed, 102 proposals existed with one of the two admin mes
 The remaining 5 vulnerable proposals were:
 - https://daodao.zone/dao/juno1pv88fxyhvyv2edwed72leupsuympnwvmsny4jtzspv9zw2dcrhkseh58kn/proposals/A19
 - https://daodao.zone/dao/juno180m82mlnfvd6sd4pkm0t2sumrlnjz0365gyxff2wdzc4smkhfzuqgj6a3r/proposals/A4
-- https://daodao.zone/dao/juno1tdtlknd7teett06r3xcqflm8jevyuz50ph8atlfge0zkvf0e6gfqq8nafj/proposals/A69
 - https://daodao.zone/dao/juno1r4ucqfv8etmlhr5vh94av5nn3nq723sdjaqexnux6vj2vxq9t37qechtj5/proposals/A2
 - https://daodao.zone/dao/juno1r4ucqfv8etmlhr5vh94av5nn3nq723sdjaqexnux6vj2vxq9t37qechtj5/proposals/A3
+- https://daodao.zone/dao/juno1tdtlknd7teett06r3xcqflm8jevyuz50ph8atlfge0zkvf0e6gfqq8nafj/proposals/A69
 
-The first two do not appear to be exploits, the third one appears to be a failed exploit against RED DAO by pupmos, and the last two are test proposals used to confirm the vulnerability's existence by pupmos. In conclusion, we have no reason to believe that a successful exploit occurred before this vulnerability was patched.
+The first two do not appear to be exploits, and the next two are test proposals used to confirm the vulnerability's existence by pupmos, and the last one appears to be a failed exploit against RED DAO by pupmos. In conclusion, we have no reason to believe that a successful exploit occurred before this vulnerability was patched.
