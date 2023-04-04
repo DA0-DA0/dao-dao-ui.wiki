@@ -26,7 +26,7 @@ The action keys can be found in [`@dao-dao/types/actions.ts`](https://github.com
 - `execute`
 - `mint`
 
-The data for an action is defined in its `README.md`. Here are some common ones:
+The data for an action is defined in its `README.md`, and the actions can be found in [`@dao-dao/stateful/actions/core`](https://github.com/DA0-DA0/dao-dao-ui/tree/main/packages/stateful/actions/core). Here are some common ones:
 
 ### `spend`
 ```json
