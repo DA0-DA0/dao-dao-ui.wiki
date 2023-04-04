@@ -20,13 +20,13 @@ An action looks like this:
 }
 ```
 
-The action keys can be found in [`@dao-dao/types/actions.ts`](https://github.com/DA0-DA0/dao-dao-ui/tree/main/packages/types/actions.ts) in the `CoreActionKey` and `AdapterActionKey` enums. For example:
+The action keys can be found in [`@dao-dao/types/actions.ts`](https://github.com/DA0-DA0/dao-dao-ui/tree/main/packages/types/actions.ts) in the `ActionKey` enum. For example:
 - `spend`
 - `mintNft`
 - `execute`
 - `mint`
 
-The data for an action is defined in its `README.md`, and the actions can be found in the following places:
+The key and data format for an action are defined in its `README.md`, and the actions can be found in the following places:
 - [`@dao-dao/stateful/actions/core`](https://github.com/DA0-DA0/dao-dao-ui/tree/main/packages/stateful/actions/core) — common actions to all DAOs.
 - [`@dao-dao/stateful/voting-module-adapter/adapters/*/actions`](https://github.com/DA0-DA0/dao-dao-ui/tree/main/packages/stateful/voting-module-adapter/adapters) — each voting module adapter may contain specific actions (for example: member-based DAOs include a Manage Members action).
 - [`@dao-dao/stateful/proposal-module-adapter/adapters/*/common/actions`](https://github.com/DA0-DA0/dao-dao-ui/tree/main/packages/stateful/proposal-module-adapter/adapters) — each proposal module adapter may contain specific actions (for example: single choice proposals have a different Update Proposal Submission Config action from multiple choice proposals).
