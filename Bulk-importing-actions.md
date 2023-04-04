@@ -1,7 +1,7 @@
 To bulk import actions, you can use the `Bulk Import Actions` action in the `Advanced` category:
 ![image](https://user-images.githubusercontent.com/6721426/229671499-7c3f4b8c-c087-4039-833b-2fdb2eeb6b19.png)
 
-The JSON file must be formatted with one top-level `actions` key, which is an array of actions, like this:
+The JSON file (with extension `.json`) must be formatted with one top-level `actions` key, which is an array of actions, like this:
 ```json
 {
   "actions": [
