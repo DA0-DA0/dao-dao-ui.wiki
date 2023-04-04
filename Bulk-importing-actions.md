@@ -26,7 +26,12 @@ The action keys can be found in [`@dao-dao/types/actions.ts`](https://github.com
 - `execute`
 - `mint`
 
-The data for an action is defined in its `README.md`, and the actions can be found in [`@dao-dao/stateful/actions/core`](https://github.com/DA0-DA0/dao-dao-ui/tree/main/packages/stateful/actions/core). Here are some common ones:
+The data for an action is defined in its `README.md`, and the actions can be found in the following places:
+- [`@dao-dao/stateful/actions/core`](https://github.com/DA0-DA0/dao-dao-ui/tree/main/packages/stateful/actions/core) — common actions to all DAOs.
+- [`@dao-dao/stateful/voting-module-adapter/adapters/*/actions`](https://github.com/DA0-DA0/dao-dao-ui/tree/main/packages/stateful/voting-module-adapter/adapters) — each voting module adapter contains specific actions (for example: member-based DAOs include a Manage Members action).
+- [`@dao-dao/stateful/proposal-module-adapter/adapters/*/common/actions`](https://github.com/DA0-DA0/dao-dao-ui/tree/main/packages/stateful/proposal-module-adapter/adapters) — each proposal module adapter contains specific actions (for example: single choice proposals have a different Update Proposal Submission Config action from multiple choice proposals).
+
+Here are some common ones:
 
 ### `spend`
 
