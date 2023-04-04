@@ -1,1 +1,51 @@
-TODO
+To bulk import actions, you can use the `Bulk Import Actions` action in the `Advanced` category:
+![image](https://user-images.githubusercontent.com/6721426/229669717-fc285aac-e14d-4fe1-8d2e-ebe7df75ad5f.png)
+
+The JSON file must be formatted with one top-level `actions` key, which is an array of actions, like this:
+```json
+{
+  "actions": [
+    // INSERT ACTIONS HERE
+  ]
+}
+```
+
+An action looks like this:
+```json
+{
+  "key": "<ACTION KEY>",
+  "data": {
+    // INSERT ACTION DATA HERE
+  }
+}
+```
+
+The action keys can be found in [`@dao-dao/types/actions.ts`](https://github.com/DA0-DA0/dao-dao-ui/tree/main/packages/types/actions.ts) in the `CoreActionKey` and `AdapterActionKey` enums. For example:
+- `spend`
+- `mintNft`
+- `execute`
+- `mint`
+
+The data for an action is defined in its `README.md`. Here are some common ones:
+
+### `spend`
+```json
+{
+  "to": "<RECIPIENT ADDRESS>",
+  "amount": "<TOKEN AMOUNT>",
+  "denom": "<TOKEN DENOM>"
+}
+```
+
+### `mintNft`
+```json
+{
+  "contractChosen": true,
+  "collectionAddress": "<NFT COLLECTION ADDRESS>",
+  "mintMsg": {
+    "owner": "<RECIPIENT ADDRESS>",
+    "token_id": "<UNIQUE TOKEN ID>",
+    "token_uri": "<JSON METADATA URL>"
+  }
+}
+```
