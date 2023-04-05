@@ -36,7 +36,7 @@ Here are some common ones:
 
 ### `spend`
 
-For sending money from the treasury. `amount` and `denom` are in the base unit with no decimals. For example, if you want to spend 1 JUNO, since JUNO has 6 decimals, then `amount` should be `"1000000"` and `denom` should be `ujuno`. If this is confusing, please ask for help!
+For sending money from the treasury.
 
 ```json
 {
@@ -64,7 +64,7 @@ For minting an NFT in a collection the DAO controls.
 
 ### `mint`
 
-For minting governance tokens in a token-based DAO. `amount` is in the base unit with no decimals. For example, if you want to mint 1 governance token, and your governance token has 6 decimals (most likely it has 6), then `amount` should be `"1000000"`. If this is confusing, please ask for help!
+For minting governance tokens in a token-based DAO.
 
 ```json
 {
