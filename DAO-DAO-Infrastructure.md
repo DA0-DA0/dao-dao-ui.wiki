@@ -93,19 +93,13 @@ by DAO members before a proposal is proposed on-chain to the DAO. The frontend
 code that uses this API can be found
 [here](https://github.com/DA0-DA0/dao-dao-ui/tree/development/packages/stateful/payroll/adapters/Retroactive).
 
-## Following
+## Inbox
 
-To manage the list of DAOs a user follows, DAO DAO uses a [Cloudflare
+To maintain an event inbox for a wallet, DAO DAO uses a [Cloudflare
 Worker](https://developers.cloudflare.com/workers) running
-[following-daos-cf-worker](https://github.com/DA0-DA0/following-daos-cf-worker).
-The indexer sends a webhook to this worker when a user's membership in a DAO
-changes, which adds it to a user's pending list. Pending DAOs are shown to the
-user and are either followed or ignored, removing them from the pending list.
-The frontend code that uses this API to fetch and update following DAOs can be
-found
-[here](https://github.com/DA0-DA0/dao-dao-ui/blob/development/packages/stateful/hooks/useFollowingDaos.ts),
-and the code that fetches and updates pending DAOs can be found
-[here](https://github.com/DA0-DA0/dao-dao-ui/tree/development/packages/stateful/inbox/sources/PendingFollowing).
+[inbox-cf-worker](https://github.com/DA0-DA0/inbox-cf-worker). The indexer sends
+events to this worker that are relevant to show in the inbox. The user can then
+clear events from the inbox once they have read them.
 
 ## KV
 
@@ -118,9 +112,9 @@ Store](https://developers.cloudflare.com/workers/runtime-apis/kv) to provide
 authenticated access. This works with a secp256k1 public key used by the [Cosmos
 SDK](https://docs.cosmos.network/v0.46/basics/accounts.html#keys-accounts-addresses-and-signatures).
 
-The service above that manages followed DAOs was built before kvpk and works
-very similarly; however, it needs to allow the indexer to update the pending
-list of DAOs.
+Examples of data stored in this KV:
+- DAOs being followed by a wallet
+- Transaction presets on the Me page
 
 ## Checkmarks
 
