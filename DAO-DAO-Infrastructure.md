@@ -93,15 +93,8 @@ by DAO members before a proposal is proposed on-chain to the DAO. The frontend
 code that uses this API can be found
 [here](https://github.com/DA0-DA0/dao-dao-ui/tree/development/packages/stateful/payroll/adapters/Retroactive).
 
-## Inbox
 
-To maintain an event inbox for a wallet, DAO DAO uses a [Cloudflare
-Worker](https://developers.cloudflare.com/workers) running
-[inbox-cf-worker](https://github.com/DA0-DA0/inbox-cf-worker). The indexer sends
-events to this worker that are relevant to show in the inbox. The user can then
-clear events from the inbox once they have read them.
-
-## KV
+## KVPK
 
 Some features simply need access to a key-value store attached to a given
 wallet. An authenticated location to store tiny pieces of state to provide a
@@ -115,6 +108,26 @@ SDK](https://docs.cosmos.network/v0.46/basics/accounts.html#keys-accounts-addres
 Examples of data stored in this KV:
 - DAOs being followed by a wallet
 - Transaction presets on the Me page
+
+## Inbox
+
+To maintain an event inbox for a wallet, DAO DAO uses a [Cloudflare
+Worker](https://developers.cloudflare.com/workers) running
+[inbox-cf-worker](https://github.com/DA0-DA0/inbox-cf-worker). The indexer sends
+events to this worker that are relevant to show in the inbox. The user can then
+clear events from the inbox once they have read them.
+
+## Emailer
+
+We use [AWS SES](https://aws.amazon.com/ses/) for sending emails, which imposes a rate limit of emails per second. To ensure we remain below this limit while still allowing the indexer and inbox to queue emails as soon as events occur, we created a [Cloudflare Worker](https://developers.cloudflare.com/workers) running [emailer-cf-worker](https://github.com/DA0-DA0/emailer-cf-worker) that functions as a queue. It dequeues emails in batches and sends them, respecting the rate limit (which initially was set to 14 emails/second).
+
+## Notifier
+
+We use a [Cloudflare
+Worker](https://developers.cloudflare.com/workers) running
+[notifier-cf-worker](https://github.com/DA0-DA0/notifier-cf-worker) that operates as the middleman between the indexer and the inbox. Sometimes, a single indexer event needs to send notifications to many wallets. The notifier's primary job is to locate everyone that should be notified, and then add the same notification to all of their inboxes. It typically does this by performing an additional query, either to the indexer or the KVPK service explained above.
+
+For example, when a proposal is created, the indexer only triggers one event, but we need to notify everyone following that DAO. So, the indexer tells this notifier, and the notifier asks KVPK which wallets follow the DAO. Then, the notifier adds the proposal created notification to each inbox for every wallet. The inbox may also forward that notification to the emailer service explained above if on a per-wallet basis if they have email setup.
 
 ## Checkmarks
 
