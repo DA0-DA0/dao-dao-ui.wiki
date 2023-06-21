@@ -129,15 +129,6 @@ Worker](https://developers.cloudflare.com/workers) running
 
 For example, when a proposal is created, the indexer only triggers one event, but we need to notify everyone following that DAO. So, the indexer tells this notifier, and the notifier asks KVPK which wallets follow the DAO. Then, the notifier adds the proposal created notification to each inbox for every wallet. The inbox may also forward that notification to the emailer service explained above if on a per-wallet basis if they have email setup.
 
-## Checkmarks
-
-Checkmark identity verification is managed by a [Cloudflare Worker]
-(https://developers.cloudflare.com/workers) running
-[pending-checkmarks-cf-worker](https://github.com/NoahSaso/checkmark/tree/main/pending-checkmarks-cf-worker).
-This handles authenticating private keys and managing the verification process
-with the identity verification provider. It verifies payments and controls the
-wallet that can assign checkmarks.
-
 ## WebSockets
 
 A [Cloudflare Worker](https://developers.cloudflare.com/workers) running [websockets-cf-worker](https://github.com/DA0-DA0/websockets-cf-worker) is responsible for receiving webhooks from the indexer and forwarding them to the UI to notify when events occur. This is used to refresh data on proposal state changes and votes.
