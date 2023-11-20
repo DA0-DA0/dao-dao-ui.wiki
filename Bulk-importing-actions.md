@@ -1,5 +1,9 @@
 To bulk import actions, you can use the `Bulk Import Actions` action in the `Advanced` category:
-![image](https://user-images.githubusercontent.com/6721426/229671499-7c3f4b8c-c087-4039-833b-2fdb2eeb6b19.png)
+<img width="1039" alt="Screenshot 2023-11-20 at 14 29 50" src="https://github.com/DA0-DA0/dao-dao-ui/assets/6721426/86bc893e-c277-4dc2-bbeb-67465374784d">
+
+You can use either a JSON file or a CSV file. CSV files are easier to use but only support some of the actions, whereas JSON files support all actions.
+
+### JSON
 
 The JSON file (with extension `.json`) must be formatted with one top-level `actions` key, which is an array of actions, like this:
 ```json
@@ -19,6 +23,20 @@ An action looks like this:
   }
 }
 ```
+
+### CSV
+
+The CSV file (with extension `.csv`) must have a header with an `ACTION` column and columns for each key in the `data` object of an action. Only actions with flat data objects (i.e. no nested objects or arrays) are supported.
+
+A CSV that imports a bunch of Spend actions would look like this:
+```
+ACTION,to,amount,denom
+spend,junoAddress,5,ujuno
+spend,anotherJunoAddress,5,ujuno
+spend,junoAddress,1,ibc/EAC38D55372F38F1AFD68DF7FE9EF762DCF69F26520643CF3F9D292A738D8034
+```
+
+## Action keys
 
 The action keys can be found in [`@dao-dao/types/actions.ts`](https://github.com/DA0-DA0/dao-dao-ui/tree/main/packages/types/actions.ts) in the `ActionKey` enum. For example:
 - `spend`
