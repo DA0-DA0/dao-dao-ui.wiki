@@ -8,6 +8,10 @@ Here is an example of a DAO interacting with Osmosis to perform swaps:
 
 Iframe wallet connection is powered by the [Cosmiframe](https://github.com/DA0-DA0/cosmiframe) package.
 
+If you need a logo to display in your wallet connection modal, you can use https://daodao.zone/daodao.svg or https://daodao.zone/daodao.png.
+
+Other apps can also use this library, so you may want to use the security check in the auto connect section below before allowing connection to this wallet or attempting to auto connect.
+
 ### Wallet adapter
 
 The following wallet adapter libraries support Cosmiframe as a wallet option, so if you use one of them, you're already good to go!
@@ -22,7 +26,7 @@ The iframe wallet connection is automatically attempted if it detects it's being
 
 [Graz](https://github.com/graz-sh/graz) version `>= v0.1.12`
 
-Make sure to add a way to connect to the `WalletType.COSMIFRAME` wallet type wherever you display/register wallets. Ideally you set up autoconnect, which is described below.
+Make sure to add a way to connect to the `WalletType.COSMIFRAME` wallet type wherever you display/register wallets. Ideally you set up auto-connect, which is described below.
 
 ### Manual integration
 
@@ -30,15 +34,16 @@ If you don't use one of the above adapters, you will need to integrate the ifram
 
 ## Auto connect
 
-Ideally your app detects when it is being used within an iframe and automatically uses Cosmiframe or connects to the Cosmiframe wallet in your adapter library. There are two mechanisms that are helpful here:
+Ideally your app detects when it's being used within an iframe and automatically uses Cosmiframe or connects to the Cosmiframe wallet in your adapter library. There are two mechanisms that are helpful here:
 
 1. To detect if your app is being used within an iframe, you can simply check `window.self !== window.parent`.
 
 2. To detect if your app is being used within DAO DAO specifically, you can perform the following call-and-response check, which DAO DAO is listening for and responds to accordingly:
 
 ```ts
-const listener = ({ data }: MessageEvent) => {
-  if (data === 'amDaoDao') {
+const listener = ({ origin, data }: MessageEvent) => {
+  // Only trust messages coming from a valid DAO DAO domain.
+  if ((origin === 'https://daodao.zone' || origin === 'https://dao.daodao.zone') && data === 'amDaoDao') {
     // AUTO CONNECT
   }
 }
@@ -49,9 +54,11 @@ window.addEventListener('message', listener)
 window.parent.postMessage('isDaoDao', '*')
 ```
 
+Even if you don't support auto-connect, #2 is still a good safety check to perform before supporting the Cosmiframe connection. At the end of the day, everything still needs to be approved by a wallet, but relying on user intelligence as a line of defense is generally not a good idea.
+
 ### React example
 
-In a React app, putting these together may look something like this:
+In a React app, putting these together will look something like this:
 
 ```ts
 useEffect(() => {
@@ -59,8 +66,9 @@ useEffect(() => {
     return
   }
 
-  const listener = ({ data }: MessageEvent) => {
-    if (data === 'amDaoDao') {
+  const listener = ({ origin, data }: MessageEvent) => {
+    // Only trust messages coming from a valid DAO DAO domain.
+    if ((origin === 'https://daodao.zone' || origin === 'https://dao.daodao.zone') && data === 'amDaoDao') {
       // AUTO CONNECT
     }
   }
@@ -80,4 +88,4 @@ useEffect(() => {
 
 You can test your integration by visiting a DAO on a chain your app supports, visiting the Apps tab, and entering your app's URL in the Custom URL field.
 
-Once you get it working, reach out to us on [our Discord](https://discord.daodao.zone) to request being added to our registered Apps library!
+Once you get it working, reach out to us on [our Discord](https://discord.daodao.zone) to request being added to our Apps library!
