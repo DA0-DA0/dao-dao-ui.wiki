@@ -10,8 +10,6 @@ Iframe wallet connection is powered by the [Cosmiframe](https://github.com/DA0-D
 
 If you need a logo to display in your wallet connection modal, you can use https://daodao.zone/daodao.svg or https://daodao.zone/daodao.png.
 
-Other apps can also use this library, so you may want to use the security check in the auto connect section below before allowing connection to this wallet or attempting to auto connect.
-
 ### Wallet adapter
 
 The following wallet adapter libraries support Cosmiframe as a wallet option, so if you use one of them, you're already good to go!
@@ -32,29 +30,38 @@ Make sure to add a way to connect to the `WalletType.COSMIFRAME` wallet type whe
 
 If you don't use one of the above adapters, you will need to integrate the iframe connection library directly. [Cosmiframe](https://github.com/DA0-DA0/cosmiframe) includes instructions in its README.
 
-## Auto connect
+## Security
 
-Ideally your app detects when it's being used within an iframe and automatically uses Cosmiframe or connects to the Cosmiframe wallet in your adapter library. There are two mechanisms that are helpful here:
+It is **very important** to trust the outer app, since supporting this functionality opens up the possibility for the outer app to manipulate messages before asking the user to sign them. DAO DAO needs this functionality in order to wrap requested messages in a proposal creation message. This is an unavoidable consequence.
 
-1. To detect if your app is being used within an iframe, you can simply check `window.self !== window.parent`.
+At the end of the day, everything still needs to be approved by a wallet, so a malicious app wrapping your app only has so much power, but relying on user intelligence as a line of defense is definitely not a good idea, especially because most users don't have the tools to validate that the smart contract messages they're seeing are correct.
 
-2. To detect if your app is being used within DAO DAO specifically, you can perform the following call-and-response check, which DAO DAO is listening for and responds to accordingly:
+DAO DAO makes it easy to validate with the following logic:
 
 ```ts
 const listener = ({ origin, data }: MessageEvent) => {
   // Only trust messages coming from a valid DAO DAO domain.
   if ((origin === 'https://daodao.zone' || origin === 'https://dao.daodao.zone') && data === 'amDaoDao') {
-    // AUTO CONNECT
+    // ENABLE COSMIFRAME CONNECTION
   }
 }
 
 window.addEventListener('message', listener)
 
 // Ask if parent is DAO DAO.
-window.parent.postMessage('isDaoDao', '*')
+window.parent.postMessage('isDaoDao', 'https://daodao.zone')
+window.parent.postMessage('isDaoDao', 'https://dao.daodao.zone')
 ```
 
-Even if you don't support auto-connect, #2 is still a good safety check to perform before supporting the Cosmiframe connection. At the end of the day, everything still needs to be approved by a wallet, but relying on user intelligence as a line of defense is generally not a good idea.
+This code will ask the outer app if it is DAO DAO, to which DAO DAO responds that it is. Crucially, modern browsers ensure that the messages can only be sent to or received from the specified domains. Only once verifying this should you support a Cosmiframe connection.
+
+## Auto connect
+
+Ideally your app detects when it's being used within DAO DAO and automatically uses Cosmiframe or connects to the Cosmiframe wallet in your adapter library. There are two mechanisms that are helpful here:
+
+1. To detect if your app is being used within an iframe, you can simply check `window.self !== window.parent`.
+
+2. To detect if your app is being used within DAO DAO specifically, you should perform the call-and-response check in the security section above. Really, you should always be performing the security check, even if you don't want to auto-connect.
 
 ### React example
 
@@ -62,6 +69,7 @@ In a React app, putting these together will look something like this:
 
 ```ts
 useEffect(() => {
+  // Do nothing if not in a browser (Next.js server-side rendering) or if not inside of an iframe.
   if (typeof window === 'undefined' || window.self === window.parent) {
     return
   }
@@ -76,7 +84,8 @@ useEffect(() => {
   window.addEventListener('message', listener)
 
   // Ask if parent is DAO DAO.
-  window.parent.postMessage('isDaoDao', '*')
+  window.parent.postMessage('isDaoDao', 'https://daodao.zone')
+  window.parent.postMessage('isDaoDao', 'https://dao.daodao.zone')
 
   return () => {
     window.removeEventListener('message', listener)
