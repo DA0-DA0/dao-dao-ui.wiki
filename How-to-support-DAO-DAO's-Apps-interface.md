@@ -36,7 +36,7 @@ It is **very important** to trust the outer app, since supporting this functiona
 
 At the end of the day, everything still needs to be approved by a wallet, so a malicious app wrapping your app only has so much power, but relying on user intelligence as a line of defense is definitely not a good idea, especially because most users don't have the tools to validate that the smart contract messages they're seeing are correct.
 
-DAO DAO makes it easy to validate with the following logic:
+DAO DAO makes it easy to validate. Add the following logic to your app, and only enable Cosmiframe connection inside the listener's if statement:
 
 ```ts
 const listener = ({ origin, data }: MessageEvent) => {
