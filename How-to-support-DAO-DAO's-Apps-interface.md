@@ -63,9 +63,9 @@ Ideally your app detects when it's being used within DAO DAO and automatically u
 
 2. To detect if your app is being used within DAO DAO specifically, you should perform the call-and-response check in the security section above. Really, you should always be performing the security check, even if you don't want to auto-connect.
 
-### React example
+## React example
 
-In a React app, putting these together will look something like this:
+In a React app, using the security check and auto-connecting to DAO DAO using Cosmiframe will look something like this:
 
 ```ts
 useEffect(() => {
@@ -77,7 +77,7 @@ useEffect(() => {
   const listener = ({ origin, data }: MessageEvent) => {
     // Only trust messages coming from a valid DAO DAO domain.
     if ((origin === 'https://daodao.zone' || origin === 'https://dao.daodao.zone') && data === 'amDaoDao') {
-      // AUTO CONNECT
+      // ENABLE COSMIFRAME AND AUTO-CONNECT
     }
   }
 
