@@ -18,13 +18,13 @@ The following wallet adapter libraries support Cosmiframe as a wallet option, so
 
 [Cosmos Kit](https://github.com/cosmology-tech/cosmos-kit) with `@cosmos-kit/core` version `>= 2.9.3`
 
-The iframe wallet connection is automatically attempted if it detects it's being used within an iframe. You should not have to do anything other than install and set up the package.
+By default, Cosmos Kit allows DAO DAO's origins. If you want to customize this, override the `allowedIframeParentOrigins` field of your `ChainProvider`. The iframe wallet connection is automatically attempted if it detects it's being used within an iframe. You should not have to do anything other than install and set up the package.
 
 #### Graz
 
 [Graz](https://github.com/graz-sh/graz) version `>= v0.1.12`
 
-Make sure to add a way to connect to the `WalletType.COSMIFRAME` wallet type wherever you display/register wallets. Ideally you set up auto-connect, which is described below.
+Make sure to add a way to connect to the `WalletType.COSMIFRAME` wallet type wherever you display/register wallets. Ideally you set up auto-connect as well, which is described below.
 
 ### Manual integration
 
@@ -32,36 +32,62 @@ If you don't use one of the above adapters, you will need to integrate the ifram
 
 ## Security
 
-It is **very important** to trust the outer app, since supporting this functionality opens up the possibility for the outer app to manipulate messages before asking the user to sign them. DAO DAO needs this functionality in order to wrap requested messages in a proposal creation message. This is an unavoidable consequence.
+It is very important to trust the outer app, since supporting this functionality
+opens up the possibility for the outer app to manipulate messages before asking
+the user to sign them.
 
-At the end of the day, everything still needs to be approved by a wallet, so a malicious app wrapping your app only has so much power, but relying on user intelligence as a line of defense is definitely not a good idea, especially because most users don't have the tools to validate that the smart contract messages they're seeing are correct.
+At the end of the day, everything still needs to be approved by a wallet, so a
+malicious app wrapping your app only has so much power, but relying on user
+intelligence as a line of defense is definitely not a good idea, especially
+because most users don't have the tools to validate that the smart contract
+messages they're seeing are correct.
 
-DAO DAO makes it easy to validate. Add the following logic to your app, and only enable Cosmiframe connection inside the listener's if statement:
+Cosmiframe enforces security by requiring you to specify allowed origins in the
+constructor on client instantiation (seen in the examples below). Though it's
+possible to work around this, I urge you not to. I made it slightly harder than
+just passing in `'*'` in the constructor, which is the best I can do (and I'm
+not telling you how 😡). Don't be lazy and risk your user's money.
+
+All requests verify origin on message sending and receiving, which should
+automatically prevent any messages being sent to or received from an origin you
+haven't explicitly allowed. If you want to perform an additional security check
+which also validates that Cosmiframe is in fact listening from one of the
+allowed origins, you can use `isReady` from the client.
 
 ```ts
-const listener = ({ origin, data }: MessageEvent) => {
-  // Only trust messages coming from a valid DAO DAO domain.
-  if ((origin === 'https://daodao.zone' || origin === 'https://dao.daodao.zone') && data === 'amDaoDao') {
-    // ENABLE COSMIFRAME CONNECTION
-  }
-}
+import { Cosmiframe } from '@dao-dao/cosmiframe'
 
-window.addEventListener('message', listener)
+const client = new Cosmiframe([
+  'https://daodao.zone',
+  'https://dao.daodao.zone',
+])
 
-// Ask if parent is DAO DAO.
-window.parent.postMessage('isDaoDao', 'https://daodao.zone')
-window.parent.postMessage('isDaoDao', 'https://dao.daodao.zone')
+// If this is true, we know that:
+// - The current app is being used in an iframe.
+// - The parent window is running Cosmiframe.
+// - The parent window is one of the allowed origins above.
+const readyAndSafeToUse = await client.isReady()
 ```
 
-This code will ask the outer app if it is DAO DAO, to which DAO DAO responds that it is. Crucially, modern browsers ensure that the messages can only be sent to or received from the specified domains. Only once verifying this should you support a Cosmiframe connection.
+This code will ask the outer app if it is DAO DAO, to which DAO DAO responds that it is. Only once verifying this should you support a Cosmiframe connection. The wallet adapters automatically implement this security logic.
 
 ## Auto connect
 
-Ideally your app detects when it's being used within DAO DAO and automatically uses Cosmiframe or connects to the Cosmiframe wallet in your adapter library. There are two mechanisms that are helpful here:
+Ideally your app detects when it's being used within DAO DAO and automatically uses Cosmiframe or connects to the Cosmiframe wallet in your adapter library. Cosmos Kit does this for you, but if you're using a different wallet adapter, or manually integrating Cosmiframe, you can simply use Cosmiframe's `isReady` function to check whether or not you should enable Cosmiframe and auto connect:
 
-1. To detect if your app is being used within an iframe, you can simply check `window.self !== window.parent`.
+```ts
+import { Cosmiframe } from '@dao-dao/cosmiframe'
 
-2. To detect if your app is being used within DAO DAO specifically, you should perform the call-and-response check in the security section above. Really, you should always be performing the security check, even if you don't want to auto-connect.
+const client = new Cosmiframe([
+  'https://daodao.zone',
+  'https://dao.daodao.zone',
+])
+
+const shouldAutoConnect = await client.isReady()
+if (shouldAutoConnect) {
+  // AUTO CONNECT
+}
+```
 
 ## React example
 
@@ -69,27 +95,18 @@ In a React app, using the security check and auto-connecting to DAO DAO using Co
 
 ```ts
 useEffect(() => {
-  // Do nothing if not in a browser (Next.js server-side rendering) or if not inside of an iframe.
-  if (typeof window === 'undefined' || window.self === window.parent) {
-    return
-  }
+  import { Cosmiframe } from '@dao-dao/cosmiframe'
 
-  const listener = ({ origin, data }: MessageEvent) => {
-    // Only trust messages coming from a valid DAO DAO domain.
-    if ((origin === 'https://daodao.zone' || origin === 'https://dao.daodao.zone') && data === 'amDaoDao') {
-      // ENABLE COSMIFRAME AND AUTO-CONNECT
+  const client = new Cosmiframe([
+    'https://daodao.zone',
+    'https://dao.daodao.zone',
+  ])
+
+  client.isReady().then((shouldAutoConnect) => {
+    if (shouldAutoConnect) {
+      // AUTO CONNECT
     }
-  }
-
-  window.addEventListener('message', listener)
-
-  // Ask if parent is DAO DAO.
-  window.parent.postMessage('isDaoDao', 'https://daodao.zone')
-  window.parent.postMessage('isDaoDao', 'https://dao.daodao.zone')
-
-  return () => {
-    window.removeEventListener('message', listener)
-  }
+  })
 }, [])
 ```
 
