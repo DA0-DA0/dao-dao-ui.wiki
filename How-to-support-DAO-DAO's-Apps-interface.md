@@ -24,7 +24,7 @@ By default, Cosmos Kit allows DAO DAO's origins. If you want to customize this, 
 
 [Graz](https://github.com/graz-sh/graz) version `>= TBD`
 
-Make sure to add a way to connect to the `WalletType.COSMIFRAME` wallet type wherever you display/register wallets. Ideally you set up auto-connect as well, which is described below.
+Make sure to add a way to connect to the `WalletType.DAO_DAO` wallet type wherever you display/register wallets. Ideally you set up auto-connect as well, which is described below.
 
 ### Manual integration
 
