@@ -94,9 +94,9 @@ if (shouldAutoConnect) {
 In a React app, using the security check and auto-connecting to DAO DAO using Cosmiframe will look something like this:
 
 ```ts
-useEffect(() => {
-  import { Cosmiframe } from '@dao-dao/cosmiframe'
+import { Cosmiframe } from '@dao-dao/cosmiframe'
 
+useEffect(() => {
   const client = new Cosmiframe([
     'https://daodao.zone',
     'https://dao.daodao.zone',
