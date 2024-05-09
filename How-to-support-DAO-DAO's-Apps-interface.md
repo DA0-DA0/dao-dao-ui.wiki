@@ -30,6 +30,8 @@ Make sure to add a way to connect to the `WalletType.COSMIFRAME` wallet type whe
 
 If you don't use one of the above adapters, you will need to integrate the iframe connection library directly. [Cosmiframe](https://github.com/DA0-DA0/cosmiframe) includes instructions in its README.
 
+Check out Kujira's 73-line DAO DAO wallet adapter powered by Cosmiframe: https://github.com/Team-Kujira/kujira.js/blob/a0c0cc974b97e2e84a8c22f1ea9eb3947849441f/src/wallets/daoDao.ts
+
 ## Security
 
 It is very important to trust the outer app, since supporting this functionality
