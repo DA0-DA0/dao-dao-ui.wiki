@@ -93,12 +93,12 @@ Ideally your app detects when it's being used within DAO DAO and automatically u
 ```ts
 import { Cosmiframe } from '@dao-dao/cosmiframe'
 
-const client = new Cosmiframe([
+const cosmiframe = new Cosmiframe([
   'https://daodao.zone',
   'https://dao.daodao.zone',
 ])
 
-const shouldAutoConnect = await client.isReady()
+const shouldAutoConnect = await cosmiframe.isReady()
 if (shouldAutoConnect) {
   // AUTO CONNECT
 }
@@ -111,18 +111,18 @@ In a React app, using the security check and auto-connecting to DAO DAO using Co
 ```ts
 import { Cosmiframe } from '@dao-dao/cosmiframe'
 
-useEffect(() => {
-  const client = new Cosmiframe([
-    'https://daodao.zone',
-    'https://dao.daodao.zone',
-  ])
+const cosmiframe = new Cosmiframe([
+  'https://daodao.zone',
+  'https://dao.daodao.zone',
+])
 
+useEffect(() => {
   client.isReady().then((shouldAutoConnect) => {
     if (shouldAutoConnect) {
       // AUTO CONNECT
     }
   })
-}, [])
+}, [cosmiframe])
 ```
 
 ## Testing
