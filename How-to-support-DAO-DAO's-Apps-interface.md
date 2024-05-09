@@ -22,7 +22,7 @@ By default, Cosmos Kit allows DAO DAO's origins. If you want to customize this, 
 
 #### Graz
 
-[Graz](https://github.com/graz-sh/graz) version `>= v0.1.13`
+[Graz](https://github.com/graz-sh/graz) version `>= v0.1.14`
 
 Make sure to add a method of connecting to the `WalletType.COSMIFRAME` wallet type wherever you display/register wallets, and set `allowedIframeParentOrigins` of the `grazOptions` field in your `GrazProvider` to include `https://daodao.zone` and `https://dao.daodao.zone`. Ideally you set up auto-connect as well, which is described below.
 
