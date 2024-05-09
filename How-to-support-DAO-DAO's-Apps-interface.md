@@ -1,8 +1,8 @@
 In order to become an app in DAO DAO's Apps interface, follow this guide. This allows DAOs to use your app natively right from DAO DAO!
 
-Here is an example of a DAO interacting with Osmosis to perform swaps:
+Here is an example of a DAO interacting with Stargaze to trade NFTs:
 
-<img width="1285" alt="Screenshot 2024-05-07 at 17 24 15" src="https://github.com/DA0-DA0/dao-dao-ui/assets/6721426/94d6a3f4-866d-44cd-ba7f-64148ed4bc26">
+<img width="1019" alt="image" src="https://github.com/DA0-DA0/dao-dao-ui/assets/6721426/5b012b62-7256-432a-a6b0-dbbc9979945f">
 
 ## Integration
 
