@@ -88,7 +88,7 @@ This code will ask the outer app if it is DAO DAO, to which DAO DAO responds tha
 
 ## Auto connect
 
-Ideally your app detects when it's being used within DAO DAO and automatically uses Cosmiframe or connects to the Cosmiframe wallet in your adapter library. Cosmos Kit does this for you, but if you're using a different wallet adapter, or manually integrating Cosmiframe, you can simply use Cosmiframe's `isReady` function to check whether or not you should enable Cosmiframe and auto connect:
+Ideally your app detects when it's being used within DAO DAO and automatically uses Cosmiframe or connects to the Cosmiframe wallet in your adapter library. Cosmos Kit and Graz do this for you, but if you're using a different wallet adapter, or manually integrating Cosmiframe, you can simply use Cosmiframe's `isReady` function to check whether or not you should enable Cosmiframe and auto connect:
 
 ```ts
 import { Cosmiframe } from '@dao-dao/cosmiframe'
