@@ -22,7 +22,7 @@ By default, Cosmos Kit allows DAO DAO's origins. If you want to customize this, 
 
 #### Graz
 
-[Graz](https://github.com/graz-sh/graz) version `>= v0.1.14`
+[Graz](https://github.com/graz-sh/graz) version `>= v0.1.15`
 
 Make sure to set `iframeOptions.allowedIframeParentOrigins` in the `grazOptions` field in your `GrazProvider` to include `https://daodao.zone` and `https://dao.daodao.zone`. The connection is automatically attempted if it detects it's being used within a trusted iframe.
 
