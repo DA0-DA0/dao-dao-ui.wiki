@@ -50,7 +50,7 @@ are populated by the indexer.
 Example code that uses the
 [meilisearch](https://www.npmjs.com/package/meilisearch) npm package can be
 found
-[here](https://github.com/DA0-DA0/dao-dao-ui/blob/d734263aed2494087b41fe0743faebbbd3cadb0b/packages/state/indexer/search.ts).
+[here](https://github.com/DA0-DA0/dao-dao-ui/blob/42c2d56f6bfe8c43349d2d39f76e7a8be68eef39/packages/state/indexer/search.ts#L39-L73).
 
 If the example code above is insufficient, the [Meilisearch search
 docs](https://docs.meilisearch.com/reference/api/search.html) are the best place
@@ -63,14 +63,12 @@ to look for usage instructions.
 
 Host: `https://search.daodao.zone`
 
-API Key: `420b1cae24ffc324a766566813feca6940727ae1a41aa6a1c8d408bae7a1cdfd`
+API Key: `54ec0f5c2536c3126354852a7e45f383defaf112fd674de0c0dcf914fd7f55c8`
 
 Indexes:
 
-| Name           | Description          |
-| -------------- | -------------------- |
-| `daos`         | DAOs on Juno Mainnet |
-| `testnet_daos` | DAOs on Juno Testnet |
+- DAOs for a given chain ID: `<CHAIN ID>_daos`
+- Proposals for a given chain ID: `<CHAIN ID>_proposals`
 
 ## Profiles
 
