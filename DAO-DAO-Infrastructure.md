@@ -70,6 +70,11 @@ Indexes:
 - DAOs for a given chain ID: `<CHAIN ID>_daos`
 - Proposals for a given chain ID: `<CHAIN ID>_proposals`
 
+[Example] List 10 Neutron DAOs:
+```
+curl https://search.daodao.zone/indexes/neutron-1_daos/documents\?limit=10 -H 'Content-Type: application/json' -H 'Authorization: Bearer 54ec0f5c2536c3126354852a7e45f383defaf112fd674de0c0dcf914fd7f55c8'
+```
+
 ## Profiles
 
 DAO DAO profiles, which simply map a name and NFT-owned image to a secp256k1
