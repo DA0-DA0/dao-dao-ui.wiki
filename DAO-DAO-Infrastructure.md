@@ -61,9 +61,9 @@ to look for usage instructions.
 
 #### Connection Info
 
-Host: `https://search.daodao.zone`
+Host: `https://ms.daodao.zone`
 
-API Key: `54ec0f5c2536c3126354852a7e45f383defaf112fd674de0c0dcf914fd7f55c8`
+API Key: `8984ebb6402047f8c3084dfaffa0a52ecff45a0432a488727be1d1432b228129`
 
 Indexes:
 
@@ -72,7 +72,7 @@ Indexes:
 
 [Example] List 10 Neutron DAOs:
 ```
-curl https://search.daodao.zone/indexes/neutron-1_daos/documents\?limit=10 -H 'Content-Type: application/json' -H 'Authorization: Bearer 54ec0f5c2536c3126354852a7e45f383defaf112fd674de0c0dcf914fd7f55c8'
+curl https://ms.daodao.zone/indexes/neutron-1_daos/documents\?limit=10 -H 'Content-Type: application/json' -H 'Authorization: Bearer 8984ebb6402047f8c3084dfaffa0a52ecff45a0432a488727be1d1432b228129'
 ```
 
 ## Profiles
