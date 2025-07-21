@@ -16,13 +16,13 @@ The following wallet adapter libraries support Cosmiframe as a wallet option, so
 
 #### Cosmos Kit
 
-[Cosmos Kit](https://github.com/cosmology-tech/cosmos-kit) with `@cosmos-kit/core` version `>= v2.10.0`
+[Cosmos Kit](https://github.com/hyperweb-io/cosmos-kit) with `@cosmos-kit/core` version `>= v2.15.0`
 
 By default, Cosmos Kit allows DAO DAO's origins. If you want to customize this, override the `allowedIframeParentOrigins` field of your `ChainProvider`. The connection is automatically attempted if it detects it's being used within a trusted iframe. You should not have to do anything other than install and set up the package.
 
 #### Graz
 
-[Graz](https://github.com/graz-sh/graz) version `>= v0.1.15`
+[Graz](https://github.com/graz-sh/graz) version `>= v0.3.3`
 
 Make sure to set `iframeOptions.allowedIframeParentOrigins` in the `grazOptions` field in your `GrazProvider` to include `https://daodao.zone` and `https://dao.daodao.zone`. The connection is automatically attempted if it detects it's being used within a trusted iframe.
 
