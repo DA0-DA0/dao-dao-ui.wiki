@@ -61,7 +61,7 @@ to look for usage instructions.
 
 #### Connection Info
 
-Host: `https://ms.daodao.zone`
+Host: `https://search.daodao.zone`
 
 API Key: `8984ebb6402047f8c3084dfaffa0a52ecff45a0432a488727be1d1432b228129`
 
