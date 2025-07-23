@@ -72,7 +72,7 @@ Indexes:
 
 [Example] List 10 Neutron DAOs:
 ```
-curl https://ms.daodao.zone/indexes/neutron-1_daos/documents\?limit=10 -H 'Content-Type: application/json' -H 'Authorization: Bearer 8984ebb6402047f8c3084dfaffa0a52ecff45a0432a488727be1d1432b228129'
+curl https://search.daodao.zone/indexes/neutron-1_daos/documents\?limit=10 -H 'Content-Type: application/json' -H 'Authorization: Bearer 8984ebb6402047f8c3084dfaffa0a52ecff45a0432a488727be1d1432b228129'
 ```
 
 ## Profiles
