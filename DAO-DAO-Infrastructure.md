@@ -63,7 +63,7 @@ to look for usage instructions.
 
 Host: `https://search.daodao.zone`
 
-API Key: `8984ebb6402047f8c3084dfaffa0a52ecff45a0432a488727be1d1432b228129`
+API Key: `242b1d6f705cd1b71dfc429a9ddb7ee62366b325823a6b0c37eb43e7635fb010`
 
 Indexes:
 
